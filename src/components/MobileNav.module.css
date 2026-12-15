@@ -59,7 +59,7 @@
   position: fixed;
   inset: 3.5rem 0 0 0;
   z-index: 48;
-  background: rgba(23, 24, 26, 0.25);
+  background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;

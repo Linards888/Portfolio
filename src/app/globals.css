@@ -1,13 +1,16 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper:   #f5f4f0;
-  --paper-2: #ebe9e3;
-  --ink:     #17181a;
-  --ink-2:   #4a4c52;
-  --ink-3:   #7d7f86;
-  --rule:    #d9d6ce;
-  --accent:  #1f5f3f;           /* solder-mask green, used for links only */
+  --paper:   #0d0f11;
+  --paper-2: #16191c;
+  --ink:     #eceef0;
+  --ink-2:   #a9aeb5;
+  --ink-3:   #6f757d;
+  --rule:    #24282d;
+  --rule-strong: #4a5058;
+  --accent:  #7cc9a0;           /* soft green, used for links and results */
+  --glow-blue:  rgba(56, 120, 220, 0.13);
+  --glow-green: rgba(60, 170, 110, 0.09);
   --max-w:   1080px;
   --text-w:  38rem;
   --font:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -25,20 +28,33 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+/* faint blue and green light behind everything; fixed so it stays put while scrolling */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, var(--glow-blue), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 110%, var(--glow-green), transparent 70%);
 }
 
 img { display: block; max-width: 100%; }
 
 a { color: inherit; }
 
-::selection { background: #cfe3d6; }
+::selection { background: rgba(124, 201, 160, 0.3); }
 
 /* ── header ─────────────────────────────────────────── */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(245, 244, 240, 0.82);
+  background: rgba(13, 15, 17, 0.72);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
@@ -125,7 +141,7 @@ h3 { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; }
   font-weight: 600;
   color: var(--ink);
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
   margin-bottom: 0;
 }
 

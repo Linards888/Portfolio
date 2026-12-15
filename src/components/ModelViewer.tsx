@@ -7,7 +7,7 @@ import type * as THREETypes from 'three';
 import { useLang } from '@/context/LanguageContext';
 import styles from './ModelViewer.module.css';
 
-const BG = 0xebe9e3;
+const BG = 0x16191c;
 
 /** Loads a .glb only once it scrolls near the viewport; some models are 20–30 MB. */
 export default function ModelViewer({ file, label }: { file: string; label: string }) {
@@ -60,7 +60,7 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         el.appendChild(renderer.domElement);
 
-        scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, 1.6));
+        scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2f35, 2.2));
         const key = new THREE.DirectionalLight(0xffffff, 1.8);
         key.position.set(4, 8, 5);
         key.castShadow = true;
@@ -70,7 +70,7 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
 
         const floor = new THREE.Mesh(
           new THREE.PlaneGeometry(20, 20),
-          new THREE.ShadowMaterial({ opacity: 0.18 }),
+          new THREE.ShadowMaterial({ opacity: 0.45 }),
         );
         floor.rotation.x = -Math.PI / 2;
         floor.receiveShadow = true;

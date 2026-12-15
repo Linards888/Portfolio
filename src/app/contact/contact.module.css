@@ -1,4 +1,4 @@
-.list { list-style: none; max-width: 44rem; border-top: 1px solid var(--ink); }
+.list { list-style: none; max-width: 44rem; border-top: 1px solid var(--rule-strong); }
 .link {
   display: grid;
   grid-template-columns: 8rem 1fr;

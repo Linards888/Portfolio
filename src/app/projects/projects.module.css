@@ -1,6 +1,6 @@
 .project {
   padding: 3rem 0 4rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--rule-strong);
   scroll-margin-top: 4rem;
 }
 
