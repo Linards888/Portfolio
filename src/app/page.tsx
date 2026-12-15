@@ -3,123 +3,68 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { useLang } from '@/context/LanguageContext';
-
-const PROJECTS_PREVIEW = [
-  {
-    id: 'antweight',
-    titleLv: 'Antweight sacensību robots',
-    titleEn: 'Antweight combat robot',
-    descLv: 'Top 16 Eiropā · RoboChallenge 2025',
-    descEn: 'Top 16 in Europe · RoboChallenge 2025',
-  },
-  {
-    id: 'folkrace',
-    titleLv: 'Robotu Folkrace',
-    titleEn: 'Robot Folkrace',
-    descLv: 'Latvijas robotikas sacensības',
-    descEn: 'Latvian robotics competitions',
-  },
-  {
-    id: 'LATA',
-    titleLv: 'LATA hakatons 2023',
-    titleEn: 'LATA hackathon 2023',
-    descLv: 'atvērto datu hakatons un ideju ģenerators 2023',
-    descEn: 'open data hackathon and idea generator 2023',
-  },
-  {
-    id: 'simulator',
-    titleLv: 'DIY braukšanas simulators',
-    titleEn: 'DIY driving simulator',
-    descLv: 'Stūris, pedāļi, FPV VR vadība',
-    descEn: 'Steering wheel, pedals, FPV VR control',
-  },
-  {
-    id: 'cnc',
-    titleLv: 'CNC frēzēšana & G-code',
-    titleEn: 'CNC milling & G-code',
-    descLv: 'Materiālu apstrāde un CAM programmēšana',
-    descEn: 'Material machining and CAM programming',
-  },
-  {
-    id: 'portfolio',
-    titleLv: 'Portfolio mājaslapa',
-    titleEn: 'Portfolio website',
-    descLv: 'Next.js · linardsb.xyz',
-    descEn: 'Next.js · linardsb.xyz',
-  },
-];
+import { projects } from '@/data/projects';
 
 export default function Home() {
   const { t } = useLang();
   return (
-    <div className={styles.page}>
-
-      {/* ── Hero ── */}
-      <div className={styles.hero}>
+    <>
+      <section className={styles.intro}>
+        <div className={styles.introText}>
+          <h1>
+            {t('Es būvēju robotus.', 'I build robots.')}
+          </h1>
+          <p className={styles.lede}>
+            {t(
+              'Esmu Linards, skolēns no Rīgas. Projektēju detaļas Fusion 360, printēju tās, lieku kopā elektroniku un programmēju. Pašlaik mācos PCB dizainu un CNC frēzēšanu.',
+              'I’m Linards, a student in Riga. I design parts in Fusion 360, print them, put the electronics together and write the code. Right now I’m learning PCB design and CNC milling.',
+            )}
+          </p>
+          <p className={styles.result}>
+            {t(
+              'Mans antweight cīņu robots iekļuva Eiropas top 16 sacensībās RoboChallenge 2025.',
+              'My antweight combat robot made the top 16 in Europe at RoboChallenge 2025.',
+            )}
+          </p>
+          <p className={styles.actions}>
+            <Link href="/projects" className="text-link">{t('Projekti', 'Projects')}</Link>
+            <Link href="/resume" className="text-link">{t('CV', 'Resume')}</Link>
+            <a href="mailto:Linardsbalodis2009@gmail.com" className="text-link">{t('Rakstīt e-pastu', 'Email me')}</a>
+          </p>
+        </div>
         <Image
-          src="/Linards1.png"
-          alt="Linards Balodis"
-          fill
-          className={styles.heroBg}
+          src="/Linards2.jpg"
+          alt={t('Linards pie darbgalda ar klēpjdatoru un robotu', 'Linards at a workbench with a laptop and a robot')}
+          width={731}
+          height={705}
+          sizes="(max-width: 760px) 100vw, 420px"
+          className={styles.portrait}
           priority
         />
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroContent}>
-          <p className={styles.heroSub}>
-            {t('Inženierijas Portfolio', 'Engineering Portfolio')}
-          </p>
-          <h1 className={styles.heroName}>Linards Balodis</h1>
-          <p className={styles.heroLocation}>Rīga, Latvija</p>
-        </div>
-      </div>
+      </section>
 
-      {/* ── Rest of page ── */}
-      <div className={styles.content}>
-        <p className={styles.tagline}>
-          {t(
-            'Robotika, elektronika un inženierija — skolēns, kas būvē reālus projektus.',
-            'Robotics, electronics and engineering — a student building real projects.'
-          )}
-        </p>
-        <div className={styles.highlight}>
-          {t('RoboChallenge 2025 — Top 16 Eiropā', 'RoboChallenge 2025 — Top 16 in Europe')}
-        </div>
-
-        {/* Projects Preview */}
-        <section className={styles.projectsPreview}>
-          <h2 className={styles.previewHeading}>
-            {t('Projekti & Sasniegumi', 'Projects & Achievements')}
-          </h2>
-          <div className={styles.previewGrid}>
-            {PROJECTS_PREVIEW.map((project, i) => (
-              <Link
-                href={`/projects#${project.id}`}
-                key={project.id}
-                className={styles.previewCard}
-              >
-                <span className={styles.previewIdx}>{String(i + 1).padStart(2, '0')}</span>
-                <h3 className={styles.previewTitle}>{t(project.titleLv, project.titleEn)}</h3>
-                <p className={styles.previewDesc}>{t(project.descLv, project.descEn)}</p>
-                <span className={styles.previewArrow}>↗</span>
+      <section>
+        <h2 className="section-title">{t('Projekti', 'Projects')}</h2>
+        <ul className={styles.list}>
+          {projects.map((p) => (
+            <li key={p.id}>
+              <Link href={`/projects#${p.id}`} className={styles.row}>
+                <div className={styles.thumb}>
+                  <Image src={p.cover} alt="" fill sizes="(max-width: 760px) 30vw, 200px" />
+                </div>
+                <div className={styles.rowText}>
+                  <h3>{t(p.title.lv, p.title.en)}</h3>
+                  <p>{t(p.summary.lv, p.summary.en).split('. ')[0].replace(/\.$/, '')}.</p>
+                  {(p.result || p.status) && (
+                    <p className={styles.tag}>{t((p.result ?? p.status)!.lv, (p.result ?? p.status)!.en)}</p>
+                  )}
+                </div>
+                <span className={styles.year}>{p.years}</span>
               </Link>
-            ))}
-          </div>
-          <Link href="/projects" className={styles.previewSeeAll}>
-            {t('Skatīt visus projektus', 'See all projects')} →
-          </Link>
-        </section>
-
-        <Link href="/resume" className={styles.resumeBtn}>
-          {t('Resume', 'Resume')}
-        </Link>
-
-        <nav className={styles.pageNav}>
-          <Link href="/about">{t('Par mani', 'About me')} ↗</Link>
-          <Link href="/projects">{t('Projekti & Sasniegumi', 'Projects & Achievements')} ↗</Link>
-          <Link href="/skills">{t('Prasmes', 'Skills')} ↗</Link>
-          <Link href="/contact">{t('Kontakti', 'Contact')} ↗</Link>
-        </nav>
-      </div>
-    </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

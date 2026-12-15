@@ -1,77 +1,38 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
-import { useState } from 'react';
 import styles from './resume.module.css';
 import { useLang } from '@/context/LanguageContext';
 
 export default function Resume() {
-  const { t } = useLang();
-  const [lang, setLang] = useState<'lv' | 'en'>('lv');
-
-  const isLV = lang === 'lv';
+  const { lang, t } = useLang();
+  const code = lang === 'lv' ? 'LV' : 'EN';
 
   return (
-    
-    <div className={styles.wrapper}>
-      <div className={styles.hero}>
-        <Image
-          src="/milling.jpg"
-          alt="Linards Balodis"
-          fill
-          className={styles.heroBg}
-          priority
-        />
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroName} style={{ marginBottom: 100 }} >{t('Resume', 'Resume')}</h1>
-        </div>
-      </div>
-
-      {/* Language toggle */}
-      <div className={styles.toggle}>
-        <button
-          className={`${styles.toggleBtn} ${isLV ? styles.active : ''}`}
-          onClick={() => setLang('lv')}
-        >
-          Latviešu
-        </button>
-        <button
-          className={`${styles.toggleBtn} ${!isLV ? styles.active : ''}`}
-          onClick={() => setLang('en')}
-        >
-          English
-        </button>
-      </div>
-
-      {/* Download buttons — both languages always available */}
-      <div className={styles.downloads}>
-        {(['LV', 'EN'] as const).map((code) => (
-          <a
-            key={code}
-            href={`/Linards_Balodis_CV_${code}.pdf`}
-            download
-            className={styles.downloadBtn}
-          >
-            ↓ {t('Lejupielādēt CV', 'Download Resume')} ({code})
+    <>
+      <header className={`page-head ${styles.head}`}>
+        <h1>{t('CV', 'Resume')}</h1>
+        <p className={styles.downloads}>
+          <a href={`/Linards_Balodis_CV_${code}.pdf`} download className="text-link">
+            {t('Lejupielādēt PDF', 'Download PDF')}
           </a>
-        ))}
-      </div>
+          <a href={`/Linards_Balodis_CV_${code === 'LV' ? 'EN' : 'LV'}.pdf`} download className="text-link">
+            {t('Angļu valodā (PDF)', 'In Latvian (PDF)')}
+          </a>
+        </p>
+      </header>
 
-      {/* CV image */}
-      <div className={styles.imageWrap}>
+      <div className={styles.sheet}>
         <Image
           key={lang}
-          src={isLV ? '/cv_lv.png' : '/cv_en.png'}
-          alt="Linards Balodis CV"
+          src={lang === 'lv' ? '/cv_lv.png' : '/cv_en.png'}
+          alt={t('Linarda Baloža CV', 'Linards Balodis resume')}
           width={2040}
           height={2640}
-          className={styles.cvImage}
+          sizes="(max-width: 860px) 100vw, 820px"
+          className={styles.img}
           priority
         />
       </div>
-
-      <Link href="/" className={styles.back}>← {t('Atpakaļ', 'Back home')}</Link>
-    </div>
+    </>
   );
 }

@@ -1,19 +1,15 @@
 .btn {
+  display: inline-flex;
+  gap: 0.35rem;
   background: none;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 9px;
+  border: none;
+  font: inherit;
+  font-size: 0.85rem;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  transition: border-color 0.15s;
-  flex-shrink: 0;
+  padding: 0.5rem 0;
+  color: var(--ink-3);
 }
-.btn:hover { border-color: #999; }
-.active   { color: var(--text); }
-.inactive { color: var(--text-3); }
-.sep      { color: var(--text-dim); font-weight: 400; }
+.active { color: var(--ink); font-weight: 600; }
+.inactive { color: var(--ink-3); }
+.btn:hover .inactive { color: var(--ink-2); }
+.sep { color: var(--rule); }

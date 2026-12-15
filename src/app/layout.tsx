@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { LanguageProvider } from '@/context/LanguageContext';
 import LangToggle from '@/components/LangToggle';
 import MobileNav from '@/components/MobileNav';
+import NavLinks from '@/components/NavLinks';
 
 export const metadata: Metadata = {
   title: 'Linards Balodis',
-  description: 'Robotics, electronics and engineering portfolio.',
+  description: 'Combat robots, folkrace robots and other things I design and build. Riga, Latvia.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -17,28 +18,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <header className="site-header">
             <div className="header-inner">
-              <Link href="/" className="logo">LB.</Link>
-
-              {/* desktop nav — hidden on mobile via CSS */}
-              <nav className="main-nav">
-                <Link href="/">Home</Link>
-                <Link href="/about">About</Link>
-                <Link href="/projects">Projects</Link>
-                <Link href="/resume">Resume</Link>
-                <Link href="/contact">Contact</Link>
-              </nav>
-
+              <Link href="/" className="logo">Linards Balodis</Link>
+              <NavLinks />
               <LangToggle />
-
-              {/* burger button + drawer — only visible on mobile */}
               <MobileNav />
             </div>
           </header>
           <main className="main-content">{children}</main>
           <footer className="site-footer">
-            <Link href="/">← Home</Link>
-            <span className="sep">·</span>
-            <span>{new Date().getFullYear()} · Linards Balodis</span>
+            <span className="spacer">© {new Date().getFullYear()} Linards Balodis</span>
+            <a href="mailto:Linardsbalodis2009@gmail.com">Email</a>
+            <a href="https://github.com/Linards888" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/linards-balodis-689b912bb/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </footer>
         </LanguageProvider>
       </body>
