@@ -7,21 +7,13 @@ export type Project = {
   result?: L;
   status?: L;
   summary: L;
-  role: L;
-  learned: L;
+  role?: L;
+  learned?: L;
   tools: string[];
   links: { label: string; href: string }[];
   cover: string;
-  images: { src: string; alt: L }[];
+  images: { src: string; alt: L; contain?: boolean }[];
   models?: { file: string; label: L }[];
-  /** Board design for the project. The section shows up once images are added. */
-  pcb?: {
-    name: string;
-    summary: L[];
-    boards?: { name: L; size: string; layers: number; contents: L }[];
-    images: { src: string; alt: L }[];
-    files?: { label: L; href: string }[];
-  };
 };
 
 export const projects: Project[] = [
@@ -42,67 +34,28 @@ export const projects: Project[] = [
       lv: 'Ar to, ka detaļa strādā uz galda, nepietiek. Tai jāiztur sitieni sacensību tempā.',
       en: 'A part working on the bench is not enough. It also has to survive hits at competition pace.',
     },
-    tools: ['Fusion 360', '3D printing', 'KiCad', 'Electronics'],
+    tools: ['Fusion 360', '3D printing', 'Electronics'],
     links: [{ label: 'Fusion 360 model', href: 'https://a360.co/4j2iNXR' }],
     cover: '/img1.png',
     images: [{ src: '/img1.png', alt: { lv: 'Antweight robots uz darbgalda', en: 'The antweight robot on the workbench' } }],
     models: [{ file: '/models/antweight.glb', label: { lv: 'Robota 3D modelis', en: '3D model of the robot' } }],
-    pcb: {
-      name: 'Fishstick',
-      summary: [
-        {
-          lv: 'Fishstick ir elektronikas komplekts, ko projektēju 454 g antweight robotiem. Trīs plates viena virs otras satur uztvērēja ieeju, divus bezsuku piedziņas ESC, bezsuku ieroča ESC un divas papildu izejas. Komplekts ir 20 × 30 mm (piedziņas plate 22 × 30 mm) un zemāks par 15 mm.',
-          en: 'Fishstick is the electronics stack I’m designing for 454 g antweight robots. Three stacked boards hold the receiver input, two brushless drive ESCs, a brushless weapon ESC and two aux outputs. The stack is 20 × 30 mm (the drive board 22 × 30 mm) and under 15 mm tall.',
-        },
-        {
-          lv: 'Projektēju to KiCad 10. Python skripti ģenerē shēmas un izvieto detaļas, Freerouting izvelk celiņus, un to, ko autorouteris atstāj, salaboju ar saviem mazākiem skriptiem. Visas detaļas ir no LCSC, un katrai platei ir gatavi JLCPCB ražošanas faili.',
-          en: 'I designed it in KiCad 10. Python scripts generate the schematics and place the parts, Freerouting routes the boards, and smaller scripts of my own clean up what the autorouter leaves. All parts come from LCSC, and every board has JLCPCB fabrication files ready.',
-        },
-        {
-          lv: 'Akumulators līdz 5S, visas jaudas detaļas ir 40 V. ESC darbojas ar AM32 programmatūru. Galvenā kontroliera programma vēl nav uzrakstīta.',
-          en: 'Battery up to 5S, with every power part rated 40 V. The ESCs run AM32 firmware. The main controller’s firmware is not written yet.',
-        },
-      ],
-      boards: [
-        {
-          name: { lv: 'Piedziņa (apakšā)', en: 'Drive (bottom)' },
-          size: '22 × 30 mm', layers: 6,
-          contents: {
-            lv: 'Divi piedziņas ESC, katrā AT32F415, JSM6288Q draiveris un seši 40 V MOSFET. 10 V barošana vārstiem.',
-            en: 'Two drive ESCs, each with an AT32F415, a JSM6288Q gate driver and six 40 V MOSFETs. 10 V gate supply.',
-          },
-        },
-        {
-          name: { lv: 'Ierocis (vidū)', en: 'Weapon (middle)' },
-          size: '20 × 30 mm', layers: 4,
-          contents: {
-            lv: 'Ieroča ESC ar sešiem 40 V MOSFET, akumulatora ieeja, TVS aizsardzība, 10 V barošana vārstiem.',
-            en: 'Weapon ESC with six 40 V MOSFETs, battery input, TVS protection, 10 V gate supply.',
-          },
-        },
-        {
-          name: { lv: 'Vadība (augšā)', en: 'Control (top)' },
-          size: '20 × 30 mm', layers: 4,
-          contents: {
-            lv: 'CH32V203 galvenais kontrolieris, USB-C iestatīšanai un barošanai, 5 V 3 A pārveidotājs servo un uztvērējam, 3,3 V barošana, kontakti uztvērējam, papildu izejām un I²C.',
-            en: 'CH32V203 main controller, USB-C for setup and power, 5 V 3 A buck for servos and receiver, 3.3 V supply, pads for receiver, aux outputs and I²C.',
-          },
-        },
-      ],
-      images: [
-        { src: '/pcb/control-top.png', alt: { lv: 'Vadības plate, augšpuse (3D renderis)', en: 'Control board, top (3D render)' } },
-        { src: '/pcb/control-bottom.png', alt: { lv: 'Vadības plate, apakšpuse (3D renderis)', en: 'Control board, bottom (3D render)' } },
-        { src: '/pcb/drive-bottom.png', alt: { lv: 'Piedziņas plate, apakšpuse ar diviem ESC (3D renderis)', en: 'Drive board, bottom with both ESCs (3D render)' } },
-        { src: '/pcb/weapon-layout-top.png', alt: { lv: 'Ieroča plate, augšējais vara slānis', en: 'Weapon board, top copper layer' } },
-        { src: '/pcb/weapon-layout-bottom.png', alt: { lv: 'Ieroča plate, apakšējais vara slānis', en: 'Weapon board, bottom copper layer' } },
-      ],
-      files: [
-        { label: { lv: 'Vadības plates shēma (PDF)', en: 'Control board schematic (PDF)' }, href: '/pcb/fishstick-control-schematic.pdf' },
-        { label: { lv: 'Gerber: piedziņa', en: 'Gerbers: drive' }, href: '/pcb/fishstick-drive-gerbers.zip' },
-        { label: { lv: 'Gerber: ierocis', en: 'Gerbers: weapon' }, href: '/pcb/fishstick-weapon-gerbers.zip' },
-        { label: { lv: 'Gerber: vadība', en: 'Gerbers: control' }, href: '/pcb/fishstick-control-gerbers.zip' },
-      ],
+  },
+  {
+    id: 'fishstick',
+    title: { lv: 'Fishstick PCB', en: 'Fishstick PCB' },
+    years: '2026',
+    status: { lv: 'Projektēts', en: 'Designed' },
+    summary: {
+      lv: 'Visa antweight robota elektronika trīs platēs 20 × 30 mm: divi piedziņas ESC, ieroča ESC un vadības plate ar USB-C.',
+      en: 'All the electronics for an antweight robot on three 20 × 30 mm boards: two drive ESCs, a weapon ESC and a control board with USB-C.',
     },
+    tools: ['KiCad 10', 'Python', 'Freerouting'],
+    links: [{ label: 'Shēma / Schematic (PDF)', href: '/pcb/fishstick-control-schematic.pdf' }],
+    cover: '/pcb/control-top.png',
+    images: [
+      { src: '/pcb/control-top.png', alt: { lv: 'Vadības plate', en: 'Control board' }, contain: true },
+      { src: '/pcb/drive-bottom.png', alt: { lv: 'Piedziņas plate', en: 'Drive board' }, contain: true },
+    ],
   },
   {
     id: 'folkrace',

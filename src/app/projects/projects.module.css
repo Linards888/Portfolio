@@ -53,58 +53,11 @@
   overflow: hidden;
 }
 .photoBox img { object-fit: cover; }
-.contain img { object-fit: contain; padding: 1rem; }
+.contain img { object-fit: contain; }
 .photo figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-2); }
-
-.pcb {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
-}
-.pcbText { max-width: var(--text-w); margin-top: 0.5rem; color: var(--ink-2); }
-.pcbText p + p { margin-top: 0.5rem; }
-.pcbImages {
-  margin-top: 2rem;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem 1.25rem;
-}
-.pcbImages .photoBox { aspect-ratio: 3 / 4; }
-
-.boards {
-  margin-top: 2rem;
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.925rem;
-}
-.boards th, .boards td {
-  text-align: left;
-  vertical-align: top;
-  padding: 0.7rem 1rem 0.7rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.boards thead th { font-size: 0.8rem; font-weight: 400; color: var(--ink-3); }
-.boards tbody th { font-weight: 500; white-space: nowrap; }
-.boards td { color: var(--ink-2); }
-.unit { display: none; }
-.boards td:nth-child(2), .boards td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-.files {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  font-size: 0.925rem;
-}
 
 @media (max-width: 760px) {
   .project { padding: 2rem 0 3rem; }
   .body { grid-template-columns: 1fr; gap: 2rem; }
   .media { grid-template-columns: 1fr; }
-  .pcbImages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
-  .boards thead { display: none; }
-  .boards tr { display: grid; grid-template-columns: 1fr auto auto; gap: 0 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
-  .boards th, .boards td { border: none; padding: 0; }
-  .boards td:nth-child(4) { grid-column: 1 / -1; margin-top: 0.25rem; }
-  .boards .unit { display: inline; }
 }
