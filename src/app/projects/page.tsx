@@ -76,28 +76,54 @@ export default function Projects() {
 
             {p.pcb && p.pcb.images.length > 0 && (
               <section className={styles.pcb} aria-labelledby={`${p.id}-pcb`}>
-                <h3 id={`${p.id}-pcb`}>{t('PCB dizains', 'PCB design')}</h3>
+                <h3 id={`${p.id}-pcb`}>
+                  {t('Elektronika', 'Electronics')}: {p.pcb.name}
+                </h3>
                 <div className={styles.pcbText}>
-                  <p>{t(p.pcb.summary.lv, p.pcb.summary.en)}</p>
-                  {(p.pcb.tool || p.pcb.files?.length) && (
-                    <p className="muted">
-                      {p.pcb.tool}
-                      {p.pcb.files?.map((f) => (
-                        <a key={f.href} href={f.href} className="text-link" style={{ marginLeft: '1rem' }}>{f.label}</a>
-                      ))}
-                    </p>
-                  )}
+                  {p.pcb.summary.map((para) => <p key={para.en}>{t(para.lv, para.en)}</p>)}
                 </div>
+
+                {p.pcb.boards && (
+                  <table className={styles.boards}>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('Plate', 'Board')}</th>
+                        <th scope="col">{t('Izmērs', 'Size')}</th>
+                        <th scope="col">{t('Slāņi', 'Layers')}</th>
+                        <th scope="col">{t('Kas uz tās', 'What’s on it')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {p.pcb.boards.map((b) => (
+                        <tr key={b.name.en}>
+                          <th scope="row">{t(b.name.lv, b.name.en)}</th>
+                          <td>{b.size}</td>
+                          <td>{b.layers}<span className={styles.unit}> {t('slāņi', 'layers')}</span></td>
+                          <td>{t(b.contents.lv, b.contents.en)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+
                 <div className={styles.pcbImages}>
                   {p.pcb.images.map((img) => (
                     <figure key={img.src} className={styles.photo}>
                       <div className={`${styles.photoBox} ${styles.contain}`}>
-                        <Image src={img.src} alt={t(img.alt.lv, img.alt.en)} fill sizes="(max-width: 760px) 100vw, 540px" />
+                        <Image src={img.src} alt={t(img.alt.lv, img.alt.en)} fill sizes="(max-width: 760px) 50vw, 340px" />
                       </div>
                       <figcaption>{t(img.alt.lv, img.alt.en)}</figcaption>
                     </figure>
                   ))}
                 </div>
+
+                {p.pcb.files && (
+                  <p className={styles.files}>
+                    {p.pcb.files.map((f) => (
+                      <a key={f.href} href={f.href} download className="text-link">{t(f.label.lv, f.label.en)}</a>
+                    ))}
+                  </p>
+                )}
               </section>
             )}
           </article>
