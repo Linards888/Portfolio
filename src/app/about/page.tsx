@@ -57,7 +57,7 @@ export default function About() {
             </p>
           </div>
         </div>
-        <Image src="/Linards1.jpg" alt="Linards Balodis" width={2008} height={2048} sizes="(max-width: 760px) 100vw, 360px" className={styles.photo} priority />
+        <Image src="/Linards1.jpg" alt="Linards Balodis" width={1569} height={1600} sizes="(max-width: 760px) 100vw, 360px" className={styles.photo} priority />
       </div>
 
       <section id="results" className={styles.section}>

@@ -36,8 +36,8 @@ export const projects: Project[] = [
     },
     tools: ['Fusion 360', '3D printing', 'Electronics'],
     links: [{ label: 'Fusion 360 model', href: 'https://a360.co/4j2iNXR' }],
-    cover: '/img1.png',
-    images: [{ src: '/img1.png', alt: { lv: 'Antweight robots uz darbgalda', en: 'The antweight robot on the workbench' } }],
+    cover: '/img1.jpg',
+    images: [{ src: '/img1.jpg', alt: { lv: 'Antweight robots uz darbgalda', en: 'The antweight robot on the workbench' } }],
     models: [{ file: '/models/antweight.glb', label: { lv: 'Robota 3D modelis', en: '3D model of the robot' } }],
   },
   {
@@ -51,10 +51,10 @@ export const projects: Project[] = [
     },
     tools: ['KiCad 10', 'Python', 'Freerouting'],
     links: [{ label: 'Shēma / Schematic (PDF)', href: '/pcb/fishstick-control-schematic.pdf' }],
-    cover: '/pcb/control-top.png',
+    cover: '/pcb/control-top.jpg',
     images: [
-      { src: '/pcb/control-top.png', alt: { lv: 'Vadības plate', en: 'Control board' }, contain: true },
-      { src: '/pcb/drive-bottom.png', alt: { lv: 'Piedziņas plate', en: 'Drive board' }, contain: true },
+      { src: '/pcb/control-top.jpg', alt: { lv: 'Vadības plate', en: 'Control board' }, contain: true },
+      { src: '/pcb/drive-bottom.jpg', alt: { lv: 'Piedziņas plate', en: 'Drive board' }, contain: true },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     cover: '/folkrace-robot.jpg',
     images: [
       { src: '/folkrace-robot.jpg', alt: { lv: 'FolkNEW robots', en: 'The FolkNEW robot' } },
-      { src: '/traktors.png', alt: { lv: 'Kāpurķēžu robota renderis', en: 'Render of the tracked robot' } },
+      { src: '/traktors.jpg', alt: { lv: 'Kāpurķēžu robota renderis', en: 'Render of the tracked robot' } },
     ],
     models: [
       { file: '/models/FolkNEW.glb', label: { lv: 'FolkNEW', en: 'FolkNEW' } },
@@ -181,7 +181,7 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/Linards888/Portfolio' },
       { label: 'linardsb.xyz', href: 'https://linardsb.xyz' },
     ],
-    cover: '/PortfolioIMG.png',
+    cover: '/PortfolioIMG.jpg',
     images: [],
   },
 ];

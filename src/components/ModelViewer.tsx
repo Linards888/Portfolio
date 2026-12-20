@@ -9,7 +9,7 @@ import styles from './ModelViewer.module.css';
 
 const BG = 0x16191c;
 
-/** Loads a .glb only once it scrolls near the viewport; some models are 20–30 MB. */
+/** Loads a .glb only once it scrolls near the viewport; models are meshopt-compressed. */
 export default function ModelViewer({ file, label }: { file: string; label: string }) {
   const { t } = useLang();
   const mountRef = useRef<HTMLDivElement>(null);
@@ -34,6 +34,8 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
     let animId = 0;
     let renderer: THREETypes.WebGLRenderer | null = null;
     let ro: ResizeObserver | null = null;
+    let io: IntersectionObserver | null = null;
+    let onVisibility: (() => void) | null = null;
     let cancelled = false;
     setStatus('loading');
 
@@ -42,6 +44,7 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         const THREE = (await import('three')) as typeof THREETypes;
         const { GLTFLoader } = (await import('three/examples/jsm/loaders/GLTFLoader.js')) as any;
         const { OrbitControls } = (await import('three/examples/jsm/controls/OrbitControls.js')) as any;
+        const { MeshoptDecoder } = (await import('three/examples/jsm/libs/meshopt_decoder.module.js')) as any;
         if (cancelled) return;
 
         const w = el.clientWidth;
@@ -53,10 +56,13 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         camera.position.set(1.6, 1.1, 2.6);
 
         renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         renderer.setSize(w, h);
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        // the light never moves relative to the model, so draw the shadow once
+        renderer.shadowMap.autoUpdate = false;
+        let shadowFrames = 0;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         el.appendChild(renderer.domElement);
 
@@ -91,7 +97,7 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         // stop spinning for good once someone grabs it
         controls.addEventListener('start', () => { controls.autoRotate = false; });
 
-        new GLTFLoader().load(
+        new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(
           file,
           (gltf: any) => {
             if (cancelled) return;
@@ -109,6 +115,7 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
             model.position.set(-c.x, -box2.min.y, -c.z);
             controls.target.set(0, (box2.max.y - box2.min.y) * 0.4, 0);
             scene.add(model);
+            shadowFrames = 3;
             setStatus('ready');
           },
           (e: ProgressEvent) => { if (e.total) setProgress(e.loaded / e.total); },
@@ -124,11 +131,23 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         });
         ro.observe(el);
 
+        // only render while the viewer is on screen
+        let onScreen = true;
+        io = new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+          if (onScreen && !animId) loop();
+        });
+        io.observe(el);
+
         const loop = () => {
+          if (!onScreen || document.hidden) { animId = 0; return; }
           animId = requestAnimationFrame(loop);
           controls.update();
+          if (shadowFrames > 0) { renderer!.shadowMap.needsUpdate = true; shadowFrames--; }
           renderer!.render(scene, camera);
         };
+        onVisibility = () => { if (!document.hidden && onScreen && !animId) loop(); };
+        document.addEventListener('visibilitychange', onVisibility);
         loop();
       } catch (err) {
         console.error(err);
@@ -140,6 +159,8 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
       cancelled = true;
       cancelAnimationFrame(animId);
       ro?.disconnect();
+      io?.disconnect();
+      if (onVisibility) document.removeEventListener('visibilitychange', onVisibility);
       if (renderer) {
         renderer.domElement.remove();
         renderer.dispose();
