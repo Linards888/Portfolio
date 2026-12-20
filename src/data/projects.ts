@@ -81,9 +81,9 @@ export const projects: Project[] = [
       { label: 'Fusion 360: brushless', href: 'https://a360.co/4bVA5Ug' },
       { label: 'Fusion 360: FolkNEW', href: 'https://a360.co/47p1zAb' },
     ],
-    cover: '/folkrace.png',
+    cover: '/folkrace-robot.jpg',
     images: [
-      { src: '/folkrace.png', alt: { lv: 'Folkrace robota renderis', en: 'Render of a folkrace robot' } },
+      { src: '/folkrace-robot.jpg', alt: { lv: 'FolkNEW robots', en: 'The FolkNEW robot' } },
       { src: '/traktors.png', alt: { lv: 'Kāpurķēžu robota renderis', en: 'Render of the tracked robot' } },
     ],
     models: [

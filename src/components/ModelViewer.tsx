@@ -66,6 +66,8 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         key.castShadow = true;
         key.shadow.mapSize.set(1024, 1024);
         key.shadow.radius = 6;
+        key.shadow.bias = -0.0005;
+        key.shadow.normalBias = 0.02;
         scene.add(key);
 
         const floor = new THREE.Mesh(
