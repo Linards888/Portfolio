@@ -38,7 +38,7 @@ export const projects: Project[] = [
     links: [{ label: 'Fusion 360 model', href: 'https://a360.co/4j2iNXR' }],
     cover: '/img1.jpg',
     images: [{ src: '/img1.jpg', alt: { lv: 'Antweight robots uz darbgalda', en: 'The antweight robot on the workbench' } }],
-    models: [{ file: '/models/antweight.glb', label: { lv: 'Robota 3D modelis', en: '3D model of the robot' } }],
+    models: [{ file: '/models/antweight.glb?v=f3f71a9a', label: { lv: 'Robota 3D modelis', en: '3D model of the robot' } }],
   },
   {
     id: 'fishstick',
@@ -95,8 +95,8 @@ export const projects: Project[] = [
       { src: '/traktors.jpg', alt: { lv: 'Kāpurķēžu robota renderis', en: 'Render of the tracked robot' } },
     ],
     models: [
-      { file: '/models/FolkNEW.glb', label: { lv: 'FolkNEW', en: 'FolkNEW' } },
-      { file: '/models/Traktors.glb', label: { lv: 'Traktors', en: 'Traktors' } },
+      { file: '/models/FolkNEW.glb?v=fac67d54', label: { lv: 'FolkNEW', en: 'FolkNEW' } },
+      { file: '/models/Traktors.glb?v=a607df4c', label: { lv: 'Traktors', en: 'Traktors' } },
     ],
   },
   {

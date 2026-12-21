@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/models/:file*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
       },
     ];
   },
