@@ -46,8 +46,16 @@ export const projects: Project[] = [
     years: '2026',
     status: { lv: 'Projektēts', en: 'Designed' },
     summary: {
-      lv: 'Visa antweight robota elektronika trīs platēs 20 × 30 mm: divi piedziņas ESC, ieroča ESC un vadības plate ar USB-C.',
-      en: 'All the electronics for an antweight robot on three 20 × 30 mm boards: two drive ESCs, a weapon ESC and a control board with USB-C.',
+      lv: 'Visa antweight robota elektronika vienā 20 × 30 mm plašu stekā, kas ir zemāks par 15 mm: divi piedziņas ESC, ieroča ESC un vadības plate ar USB-C. Strādā ar akumulatoru līdz 5S.',
+      en: 'All the electronics for an antweight robot in one 20 × 30 mm board stack under 15 mm tall: two drive ESCs, a weapon ESC and a control board with USB-C. Runs on up to a 5S battery.',
+    },
+    role: {
+      lv: 'Projektēju shēmas un plates KiCad 10. Shēmas un detaļu izvietojumu ģenerē mani Python skripti, celiņus velk Freerouting, un atlikušo izlaboju ar saviem rīkiem.',
+      en: 'I designed the schematics and boards in KiCad 10. My Python scripts generate the schematics and place the parts, Freerouting routes the tracks, and I fix the rest with my own tools.',
+    },
+    learned: {
+      lv: 'Divi ESC 20 mm platumā neizdevās savietot, tāpēc piedziņas plate ir 22 mm plata un sešu slāņu.',
+      en: 'Two ESCs would not route in 20 mm, so the drive board ended up 22 mm wide with six layers.',
     },
     tools: ['KiCad 10', 'Python', 'Freerouting'],
     links: [{ label: 'Shēma / Schematic (PDF)', href: '/pcb/fishstick-control-schematic.pdf' }],
