@@ -63,7 +63,7 @@ export default function ModelViewer({ file, label }: { file: string; label: stri
         // the light never moves relative to the model, so draw the shadow once
         renderer.shadowMap.autoUpdate = false;
         let shadowFrames = 0;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMapping = THREE.NeutralToneMapping;
         el.appendChild(renderer.domElement);
 
         scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2f35, 2.2));
